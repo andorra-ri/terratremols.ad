@@ -6,7 +6,7 @@
           <RemixIcon name="map-pin" />
           {{
             message('seism.epicenter', {
-              coordinates: `${props.seism.from.coordinates[0].toFixed(3)}, ${props.seism.from.coordinates[1].toFixed(3)}`,
+              coordinates: formatCoordinates(props.seism.coordinates),
               distance: round(props.seism.from.distance, 1),
               direction: message(`seism.direction.${props.seism.from.direction}`),
               name: props.seism.from.name,
@@ -62,6 +62,7 @@ import config from '/@/config.yaml';
 const { message, formatDate, formatTime } = useI10n();
 
 const round = (num: number, decimals = 0) => +num.toFixed(decimals);
+const formatCoordinates = ([lon, lat]: number[]) => `${lon.toFixed(3)}, ${lat.toFixed(3)}`;
 
 const props = defineProps<{
   seism: Seism;
